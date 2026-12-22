@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">A luz, aperfeiçoada.</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="intensity">Intensidade</string>
+    <string name="level">Nível %1$d</string>
+    <string name="no_flash">Este dispositivo não tem flash</string>
+    <string name="strength_unsupported">Os níveis de intensidade não são suportados neste dispositivo</string>
+    <string name="torch_unavailable">O flash não está disponível agora</string>
+</resources>

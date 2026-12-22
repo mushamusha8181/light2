@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">Işık, mükemmelleşti.</string>
+    <string name="status_on">AÇIK</string>
+    <string name="status_off">KAPALI</string>
+    <string name="intensity">Şiddet</string>
+    <string name="level">Seviye %1$d</string>
+    <string name="no_flash">Bu cihazda flaş yok</string>
+    <string name="strength_unsupported">Şiddet seviyeleri bu cihazda desteklenmiyor</string>
+    <string name="torch_unavailable">Flaş şu anda kullanılamıyor</string>
+</resources>

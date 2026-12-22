@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">ライトを、極める。</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="intensity">強さ</string>
+    <string name="level">レベル %1$d</string>
+    <string name="no_flash">この端末にはフラッシュがありません</string>
+    <string name="strength_unsupported">この端末は強さ調整に対応していません</string>
+    <string name="torch_unavailable">今はフラッシュを使えません</string>
+</resources>

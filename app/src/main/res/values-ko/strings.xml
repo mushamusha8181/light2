@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">완벽한 빛.</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="intensity">세기</string>
+    <string name="level">%1$d단계</string>
+    <string name="no_flash">이 기기에는 플래시가 없습니다</string>
+    <string name="strength_unsupported">이 기기에서는 세기 조절을 지원하지 않습니다</string>
+    <string name="torch_unavailable">지금은 플래시를 사용할 수 없습니다</string>
+</resources>

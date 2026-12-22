@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">الضوء، بإتقان.</string>
+    <string name="status_on">تشغيل</string>
+    <string name="status_off">إيقاف</string>
+    <string name="intensity">الشدة</string>
+    <string name="level">المستوى %1$d</string>
+    <string name="no_flash">هذا الجهاز لا يحتوي على فلاش</string>
+    <string name="strength_unsupported">مستويات الشدة غير مدعومة على هذا الجهاز</string>
+    <string name="torch_unavailable">الفلاش غير متاح الآن</string>
+</resources>

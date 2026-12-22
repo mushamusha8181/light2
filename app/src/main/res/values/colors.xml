@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#04060D</color>
+    <color name="bg_panel">#0D1322</color>
+    <color name="bg_panel_stroke">#26314F</color>
+    <color name="text_primary">#F2F5FF</color>
+    <color name="text_secondary">#8A94AC</color>
+    <color name="accent">#FFB020</color>
+    <color name="accent_bright">#FFD25E</color>
+    <color name="accent_dim">#7A5510</color>
+    <color name="chip_text">#C6CEDE</color>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Display font family: Rajdhani (Latin + Devanagari, techno-squared design that
+  matches the neon instrument look). Glyphs Rajdhani does not contain (CJK,
+  Arabic, Hangul, Thai, Cyrillic, ...) are rendered by Android's per-glyph
+  fallback to the system Noto chain, so no locale shows tofu. Body text uses
+  the platform sans-serif (Noto) directly for maximum script coverage.
+-->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/rajdhani_regular" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="500"
+        android:font="@font/rajdhani_medium" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="600"
+        android:font="@font/rajdhani_semibold" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="700"
+        android:font="@font/rajdhani_bold" />
+</font-family>

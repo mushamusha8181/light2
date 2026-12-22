@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">Cahaya, disempurnakan.</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="intensity">Intensitas</string>
+    <string name="level">Level %1$d</string>
+    <string name="no_flash">Perangkat ini tidak memiliki lampu kilat</string>
+    <string name="strength_unsupported">Level intensitas tidak didukung di perangkat ini</string>
+    <string name="torch_unavailable">Lampu kilat tidak tersedia saat ini</string>
+</resources>

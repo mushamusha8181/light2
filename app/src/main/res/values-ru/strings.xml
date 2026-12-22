@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">Свет в совершенстве.</string>
+    <string name="status_on">ВКЛ</string>
+    <string name="status_off">ВЫКЛ</string>
+    <string name="intensity">Интенсивность</string>
+    <string name="level">Уровень %1$d</string>
+    <string name="no_flash">У этого устройства нет вспышки</string>
+    <string name="strength_unsupported">Уровни интенсивности не поддерживаются на этом устройстве</string>
+    <string name="torch_unavailable">Вспышка сейчас недоступна</string>
+</resources>

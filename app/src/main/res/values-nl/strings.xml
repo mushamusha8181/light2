@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">Licht, geperfectioneerd.</string>
+    <string name="status_on">AAN</string>
+    <string name="status_off">UIT</string>
+    <string name="intensity">Sterkte</string>
+    <string name="level">Niveau %1$d</string>
+    <string name="no_flash">Dit apparaat heeft geen flitser</string>
+    <string name="strength_unsupported">Sterkteniveaus worden op dit apparaat niet ondersteund</string>
+    <string name="torch_unavailable">Flitser is nu niet beschikbaar</string>
+</resources>

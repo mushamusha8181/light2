@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">光，臻于完美。</string>
+    <string name="status_on">开</string>
+    <string name="status_off">关</string>
+    <string name="intensity">强度</string>
+    <string name="level">%1$d 档</string>
+    <string name="no_flash">此设备没有闪光灯</string>
+    <string name="strength_unsupported">此设备不支持强度调节</string>
+    <string name="torch_unavailable">闪光灯暂时不可用</string>
+</resources>

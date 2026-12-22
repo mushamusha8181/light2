@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">Światło w perfekcyjnej formie.</string>
+    <string name="status_on">WŁ.</string>
+    <string name="status_off">WYŁ.</string>
+    <string name="intensity">Intensywność</string>
+    <string name="level">Poziom %1$d</string>
+    <string name="no_flash">To urządzenie nie ma lampy błyskowej</string>
+    <string name="strength_unsupported">Poziomy intensywności nie są obsługiwane na tym urządzeniu</string>
+    <string name="torch_unavailable">Lampa błyskowa jest teraz niedostępna</string>
+</resources>

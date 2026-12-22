@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light2</string>
+    <string name="tagline">แสง ในแบบที่สมบูรณ์แบบ</string>
+    <string name="status_on">เปิด</string>
+    <string name="status_off">ปิด</string>
+    <string name="intensity">ความแรง</string>
+    <string name="level">ระดับ %1$d</string>
+    <string name="no_flash">อุปกรณ์นี้ไม่มีแฟลช</string>
+    <string name="strength_unsupported">อุปกรณ์นี้ไม่รองรับการปรับระดับความแรง</string>
+    <string name="torch_unavailable">แฟลชไม่พร้อมใช้งานในขณะนี้</string>
+</resources>
