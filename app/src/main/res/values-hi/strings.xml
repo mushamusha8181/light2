@@ -7,6 +7,8 @@
     <string name="intensity">तीव्रता</string>
     <string name="level">स्तर %1$d</string>
     <string name="no_flash">इस डिवाइस में फ़्लैश नहीं है</string>
-    <string name="strength_unsupported">इस डिवाइस पर तीव्रता स्तर समर्थित नहीं हैं</string>
     <string name="torch_unavailable">फ़्लैश अभी उपलब्ध नहीं है</string>
+    <string name="remove_ads">विज्ञापन हटाएं (एकमुश्त खरीद)</string>
+    <string name="remove_ads_with_price">विज्ञापन हटाएं (%1$s, एकमुश्त खरीद)</string>
+    <string name="remove_ads_purchased">खरीदा गया: कोई विज्ञापन नहीं</string>
 </resources>

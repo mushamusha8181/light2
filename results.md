@@ -63,3 +63,55 @@ UI文字列は全て `strings.xml` にリソース化し、以下19ロケール�
 - 実機未検証（この VM では端末接続なし）。トーチ強度の段階数は実機依存（対応機種でのみ有効、非対応機は ON/OFF 動作）
 - 本番公開時は: AdConfig と Manifest の実ID差し替え、EEA 向け UMP 同意フローの追加、リリース署名（keystore）設定、プライバシーポリシー用意が必要
 - アイコンはベクターのアダプティブアイコンのみ（旧来 PNG は未作成、minSdk 26 のため実用上問題なし）
+
+## 追加修正（2026-12-22）: 診断表示の削除と非対応端末での強度UI非表示
+
+ユーザー指摘により、以下の2点を修正した。
+
+### 1. MAX / NOW 数字表示（開発用診断表示）を削除
+
+- チップ下に常時表示していた「MAX <端末最大> / NOW <読み戻し値>」の診断行を廃止。使い手には意味が伝わらない開発側の切り分け用表示だったため、製品表示から除去した
+- あわせて診断専用だった仕組みも一掃:
+  - `MainActivity.refreshStrengthNote()` / `scheduleStrengthReread()` / 遅延再読み Runnable / 関連定数を削除
+  - `TorchController.currentStrengthLevel()`（読み戻し専用API）を削除
+  - レイアウト `activity_main.xml` の `strengthNote` TextView を削除
+
+### 2. 強度非対応端末では強度セクション自体を非表示に
+
+- 当初案の「注記を平易な文言で残す」は取り消し。非対応端末向けの注記自体を出さない方針に変更した
+- 強度ラベル＋5段階チップを含むセクション全体（`intensitySection`）を、`TorchController.strengthSupported` が false の端末では `View.GONE` にする。非対応端末の画面は電源ボタンと状態表示だけになり、効かない操作要素も説明文も出ない
+- 注記文字列 `strength_unsupported` は未使用になったため、デフォルト＋18ロケールの全19ファイルから削除した
+
+### 維持したもの
+
+- カメラID選択の修正はそのまま維持: 背面フラッシュ付きカメラを全て走査し、`FLASH_INFO_STRENGTH_MAXIMUM_LEVEL` が最大のIDを選ぶ（最初に見つけた背面カメラで決め打ちしない）
+- 強度5段階チップ、対応端末での Torch Strength 制御、点灯失敗時にON表示にしない処理、他アプリにカメラを取られた際のUI同期は変更なし
+
+### ビルド結果
+
+- `./build.sh`（`assembleDebug`）で **BUILD SUCCESSFUL** を再確認
+- APK: `app/build/outputs/apk/debug/app-debug.apk`（約8.4MB）
+- GitHub へのプッシュはしていない（指示通り）。実機検証は未実施
+
+## 追加機能（2026-12-22）: 広告を消す買い切り課金（Google Play Billing）
+
+ユーザー指示により、AdMob 広告を消せる有料の買切りプランを追加した。
+
+### 実装内容
+
+- **課金ライブラリ**: Google Play Billing Library `com.android.billingclient:billing:7.0.0` を追加（依存は `fetch_deps.py` で `~/workspace/local-maven` にミラー済み）。AndroidManifest に `com.android.vending.BILLING` 権限を追加
+- **商品**: 非消費型（買い切り）のアプリ内商品1つ。商品IDは `AdConfig.kt` の `REMOVE_ADS_PRODUCT_ID` 定数に集約（現在は仮ID `light2_remove_ads`）
+  - **Play Console での商品登録（ID・価格の設定）はユーザー側作業**。このIDと一致する商品を Play Console の「アプリ内商品」で作成しないと、購入フローは起動しない
+- **処理クラス**: `RemoveAdsBilling.kt` を新設
+  - 起動時に Play へ接続し `queryPurchasesAsync` で購入状態を照会。他端末での購入・再インストール後の復元に対応し、照会成功時にローカル状態と突き合わせて補正する（返金・取り消し時は広告表示に戻る）
+  - 購入状態は SharedPreferences に保持し、起動直後はキャッシュで広告の有無を決める（購入済みユーザーの画面に広告が一瞬出ることを防ぐ）。Play 照会が失敗した場合はキャッシュを維持し、広告を誤って戻さない
+  - 未承認の購入には `acknowledgePurchase` を実行（非消費型の必須処理。未承認だと3日後に自動返金される）
+  - 商品詳細から現地通貨の価格を取得し、購入ボタンに表示する
+- **導線（UI）**: 強度セクションの下・バナーの上に「広告を消す（買い切り）」ボタンを配置。価格取得後は「広告を消す（¥◯◯・買い切り）」のように価格込み表示。購入済みの場合はボタンが「購入済み（広告は表示されません）」の無効状態になり、再購入できない
+- **広告の出し分け**: 購入済みなら AdMob バナーを生成せず、既に表示中なら破棄して広告コンテナを `GONE` にする。未購入時は従来通りバナーを表示
+- **文言**: `remove_ads` / `remove_ads_with_price` / `remove_ads_purchased` の3文字列を全19ロケールに追加
+
+### ビルド結果
+
+- `./build.sh`（`assembleDebug`）で **BUILD SUCCESSFUL** を確認
+- 実機・Play 環境での購入フロー検証は未実施（Play Console の商品登録とライセンステストが必要）

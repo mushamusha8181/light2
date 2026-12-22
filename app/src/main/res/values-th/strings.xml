@@ -7,6 +7,8 @@
     <string name="intensity">ความแรง</string>
     <string name="level">ระดับ %1$d</string>
     <string name="no_flash">อุปกรณ์นี้ไม่มีแฟลช</string>
-    <string name="strength_unsupported">อุปกรณ์นี้ไม่รองรับการปรับระดับความแรง</string>
     <string name="torch_unavailable">แฟลชไม่พร้อมใช้งานในขณะนี้</string>
+    <string name="remove_ads">ลบโฆษณา (ซื้อครั้งเดียว)</string>
+    <string name="remove_ads_with_price">ลบโฆษณา (%1$s, ซื้อครั้งเดียว)</string>
+    <string name="remove_ads_purchased">ซื้อแล้ว: ไม่มีโฆษณา</string>
 </resources>

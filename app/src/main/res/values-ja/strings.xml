@@ -7,6 +7,8 @@
     <string name="intensity">強さ</string>
     <string name="level">レベル %1$d</string>
     <string name="no_flash">この端末にはフラッシュがありません</string>
-    <string name="strength_unsupported">この端末は強さ調整に対応していません</string>
     <string name="torch_unavailable">今はフラッシュを使えません</string>
+    <string name="remove_ads">広告を消す（買い切り）</string>
+    <string name="remove_ads_with_price">広告を消す（%1$s・買い切り）</string>
+    <string name="remove_ads_purchased">購入済み（広告は表示されません）</string>
 </resources>

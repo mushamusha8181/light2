@@ -24,8 +24,11 @@ import com.google.android.gms.ads.MobileAds
  *
  * One big power button turns the camera torch ON/OFF, with a unified
  * 5-step intensity scale (mapped to the device's Torch Strength range when
- * supported; ON/OFF only otherwise, with a note saying so).
- * A Google AdMob test banner sits at the bottom (see [AdConfig]).
+ * supported; ON/OFF only otherwise). On devices without strength support
+ * the intensity section is hidden entirely, so users only ever see
+ * controls that actually work on their device.
+ * A Google AdMob test banner sits at the bottom (see [AdConfig]); a
+ * one-time in-app purchase ([RemoveAdsBilling]) removes it for good.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -34,8 +37,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var glowView: View
     private lateinit var statusText: TextView
     private lateinit var intensityRow: LinearLayout
-    private lateinit var strengthNote: TextView
+    private lateinit var intensitySection: LinearLayout
+    private lateinit var adContainer: FrameLayout
+    private lateinit var removeAdsButton: Button
+    private lateinit var billing: RemoveAdsBilling
     private var adView: AdView? = null
+
+    /** True when the remove-ads purchase is owned: no banner is shown. */
+    private var adsRemoved = false
+
+    /** Localized price of the remove-ads purchase, once Play reports it. */
+    private var removeAdsPrice: String? = null
 
     private var torchOn = false
     private var intensityUi = 5 // unified scale 1..5
@@ -55,15 +67,43 @@ class MainActivity : AppCompatActivity() {
         glowView = findViewById(R.id.glowView)
         statusText = findViewById(R.id.statusText)
         intensityRow = findViewById(R.id.intensityRow)
-        strengthNote = findViewById(R.id.strengthNote)
+        intensitySection = findViewById(R.id.intensitySection)
+        adContainer = findViewById(R.id.adContainer)
+        removeAdsButton = findViewById(R.id.removeAdsButton)
 
         intensityUi = savedInstanceState?.getInt(KEY_INTENSITY, 5)?.coerceIn(1, 5) ?: 5
 
         buildIntensityChips()
         wireEvents()
-        setupAds()
 
-        strengthNote.visibility = if (torch.strengthSupported) View.GONE else View.VISIBLE
+        // Start from the locally cached ownership so a paying user never
+        // sees a flash of ads; Play reconciliation in RemoveAdsBilling
+        // corrects this if the purchase state changed elsewhere.
+        adsRemoved = RemoveAdsBilling.isAdsRemoved(this)
+        if (adsRemoved) {
+            adContainer.visibility = View.GONE
+        } else {
+            setupAds()
+        }
+        refreshRemoveAdsButton()
+        billing = RemoveAdsBilling(this)
+        billing.callback = object : RemoveAdsBilling.Callback {
+            override fun onOwnershipChanged(owned: Boolean) {
+                applyOwnership(owned)
+            }
+
+            override fun onPriceAvailable(price: String?) {
+                removeAdsPrice = price
+                refreshRemoveAdsButton()
+            }
+        }
+        billing.start()
+
+        // Devices without strength support get plain ON/OFF: hide the
+        // whole intensity section instead of showing controls (or an
+        // explanatory note) for a feature the device cannot use.
+        intensitySection.visibility =
+            if (torch.strengthSupported) View.VISIBLE else View.GONE
         powerButton.isEnabled = torch.hasFlash
         intensityChips.forEach { it.isEnabled = torch.hasFlash }
 
@@ -138,17 +178,51 @@ class MainActivity : AppCompatActivity() {
             setTorchOn(!torchOn)
             bouncePowerButton()
         }
+        removeAdsButton.setOnClickListener {
+            if (!adsRemoved) billing.buy(this)
+        }
     }
 
     private fun setupAds() {
+        if (adView != null) return
+        adContainer.visibility = View.VISIBLE
         MobileAds.initialize(this) {}
-        val container = findViewById<FrameLayout>(R.id.adContainer)
         val view = AdView(this)
         view.adUnitId = AdConfig.BANNER_UNIT_ID
         view.setAdSize(AdSize.BANNER)
-        container.addView(view)
+        adContainer.addView(view)
         view.loadAd(AdRequest.Builder().build())
         adView = view
+    }
+
+    private fun hideAds() {
+        adView?.let {
+            adContainer.removeView(it)
+            it.destroy()
+        }
+        adView = null
+        adContainer.visibility = View.GONE
+    }
+
+    /** Applies a Play-verified ownership change to the ad UI. */
+    private fun applyOwnership(owned: Boolean) {
+        if (owned == adsRemoved && (owned || adView != null)) return
+        adsRemoved = owned
+        if (owned) hideAds() else setupAds()
+        refreshRemoveAdsButton()
+    }
+
+    private fun refreshRemoveAdsButton() {
+        if (!::removeAdsButton.isInitialized) return
+        if (adsRemoved) {
+            removeAdsButton.text = getString(R.string.remove_ads_purchased)
+            removeAdsButton.isEnabled = false
+        } else {
+            removeAdsButton.text = removeAdsPrice?.let {
+                getString(R.string.remove_ads_with_price, it)
+            } ?: getString(R.string.remove_ads)
+            removeAdsButton.isEnabled = true
+        }
     }
 
     // ---------- Torch control ----------
@@ -267,6 +341,7 @@ class MainActivity : AppCompatActivity() {
         // a config change, the new instance restores it (see onCreate).
         if (torchOn) torch.setOn(false, intensityUi)
         torch.close()
+        if (::billing.isInitialized) billing.close()
         adView?.destroy()
         super.onDestroy()
     }

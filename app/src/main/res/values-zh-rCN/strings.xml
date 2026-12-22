@@ -7,6 +7,8 @@
     <string name="intensity">强度</string>
     <string name="level">%1$d 档</string>
     <string name="no_flash">此设备没有闪光灯</string>
-    <string name="strength_unsupported">此设备不支持强度调节</string>
     <string name="torch_unavailable">闪光灯暂时不可用</string>
+    <string name="remove_ads">去除广告（一次性购买）</string>
+    <string name="remove_ads_with_price">去除广告（%1$s，一次性购买）</string>
+    <string name="remove_ads_purchased">已购买：不再显示广告</string>
 </resources>

@@ -17,6 +17,13 @@ import android.os.Looper
  * onto whatever range the device actually supports. Devices without strength
  * support simply get ON/OFF.
  *
+ * Camera choice: every back-facing flash camera is scanned and the one
+ * reporting the highest maximum strength level wins (first one wins ties).
+ * Multi-camera devices can expose several back cameras (logical and
+ * physical) sharing one flash unit, and strength control may only take
+ * effect on one of them, so stopping at the first back camera can pick an
+ * ID whose strength changes are silently ignored.
+ *
  * A [CameraManager.TorchCallback] keeps the UI in sync when the torch state
  * changes outside this app (another app takes the camera, the system turns
  * the torch off, ...). Call [close] when done.
@@ -59,31 +66,50 @@ class TorchController(context: Context) {
     }
 
     init {
-        var foundId: String? = null
-        var foundMax = 1
-        var foundFlash = false
+        // Scan ALL flash cameras instead of stopping at the first back one:
+        // among back-facing flash cameras, pick the highest reported maximum
+        // strength level (strictly greater replaces, so ties keep the first).
+        // Non-back flash cameras are only a fallback when no back flash
+        // exists, chosen by the same rule.
+        var bestBackId: String? = null
+        var bestBackMax = 0
+        var bestOtherId: String? = null
+        var bestOtherMax = 0
         try {
             for (candidate in cameraManager.cameraIdList) {
-                val chars = cameraManager.getCameraCharacteristics(candidate)
-                if (chars.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) != true) continue
-                val facing = chars.get(CameraCharacteristics.LENS_FACING)
-                val isBack = facing == CameraCharacteristics.LENS_FACING_BACK
-                if (!isBack && foundId != null) continue
-                foundId = candidate
-                foundFlash = true
-                foundMax = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    chars.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
-                } else {
-                    1
+                try {
+                    val chars = cameraManager.getCameraCharacteristics(candidate)
+                    if (chars.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) != true) continue
+                    val candidateMax =
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            chars.get(
+                                CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL
+                            ) ?: 1
+                        } else {
+                            1
+                        }.coerceAtLeast(1)
+                    val isBack = chars.get(CameraCharacteristics.LENS_FACING) ==
+                        CameraCharacteristics.LENS_FACING_BACK
+                    if (isBack) {
+                        if (bestBackId == null || candidateMax > bestBackMax) {
+                            bestBackId = candidate
+                            bestBackMax = candidateMax
+                        }
+                    } else if (bestOtherId == null || candidateMax > bestOtherMax) {
+                        bestOtherId = candidate
+                        bestOtherMax = candidateMax
+                    }
+                } catch (e: Exception) {
+                    // One unreadable camera must not abort the whole scan.
+                    continue
                 }
-                if (isBack) break
             }
         } catch (e: Exception) {
             // Camera service unavailable: treat as no flash.
         }
-        cameraId = foundId
-        hasFlash = foundFlash
-        maxStrengthLevel = maxOf(1, foundMax)
+        cameraId = bestBackId ?: bestOtherId
+        hasFlash = cameraId != null
+        maxStrengthLevel = maxOf(1, if (bestBackId != null) bestBackMax else bestOtherMax)
         if (hasFlash) {
             try {
                 @Suppress("DEPRECATION") // Handler overload works back to minSdk 26.

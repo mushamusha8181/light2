@@ -7,6 +7,8 @@
     <string name="intensity">Şiddet</string>
     <string name="level">Seviye %1$d</string>
     <string name="no_flash">Bu cihazda flaş yok</string>
-    <string name="strength_unsupported">Şiddet seviyeleri bu cihazda desteklenmiyor</string>
     <string name="torch_unavailable">Flaş şu anda kullanılamıyor</string>
+    <string name="remove_ads">Reklamları kaldır (tek seferlik satın alma)</string>
+    <string name="remove_ads_with_price">Reklamları kaldır (%1$s, tek seferlik)</string>
+    <string name="remove_ads_purchased">Satın alındı: reklam yok</string>
 </resources>

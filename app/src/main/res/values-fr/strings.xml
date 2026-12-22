@@ -7,6 +7,8 @@
     <string name="intensity">Intensité</string>
     <string name="level">Niveau %1$d</string>
     <string name="no_flash">Cet appareil n\'a pas de flash</string>
-    <string name="strength_unsupported">Les niveaux d\'intensité ne sont pas pris en charge sur cet appareil</string>
     <string name="torch_unavailable">Le flash n\'est pas disponible pour le moment</string>
+    <string name="remove_ads">Supprimer les pubs (achat unique)</string>
+    <string name="remove_ads_with_price">Supprimer les pubs (%1$s, achat unique)</string>
+    <string name="remove_ads_purchased">Acheté : plus de pubs</string>
 </resources>

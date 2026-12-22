@@ -7,6 +7,8 @@
     <string name="intensity">세기</string>
     <string name="level">%1$d단계</string>
     <string name="no_flash">이 기기에는 플래시가 없습니다</string>
-    <string name="strength_unsupported">이 기기에서는 세기 조절을 지원하지 않습니다</string>
     <string name="torch_unavailable">지금은 플래시를 사용할 수 없습니다</string>
+    <string name="remove_ads">광고 제거 (1회 구매)</string>
+    <string name="remove_ads_with_price">광고 제거 (%1$s, 1회 구매)</string>
+    <string name="remove_ads_purchased">구매 완료: 광고 없음</string>
 </resources>

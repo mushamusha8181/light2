@@ -7,6 +7,8 @@
     <string name="intensity">Intensity</string>
     <string name="level">Level %1$d</string>
     <string name="no_flash">This device has no flash</string>
-    <string name="strength_unsupported">Intensity levels are not supported on this device</string>
     <string name="torch_unavailable">Flash is unavailable right now</string>
+    <string name="remove_ads">Remove ads (one-time purchase)</string>
+    <string name="remove_ads_with_price">Remove ads (%1$s, one-time)</string>
+    <string name="remove_ads_purchased">Purchased — ads are off</string>
 </resources>

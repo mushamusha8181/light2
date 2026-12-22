@@ -7,6 +7,8 @@
     <string name="intensity">الشدة</string>
     <string name="level">المستوى %1$d</string>
     <string name="no_flash">هذا الجهاز لا يحتوي على فلاش</string>
-    <string name="strength_unsupported">مستويات الشدة غير مدعومة على هذا الجهاز</string>
     <string name="torch_unavailable">الفلاش غير متاح الآن</string>
+    <string name="remove_ads">إزالة الإعلانات (شراء لمرة واحدة)</string>
+    <string name="remove_ads_with_price">إزالة الإعلانات (%1$s، شراء لمرة واحدة)</string>
+    <string name="remove_ads_purchased">تم الشراء: لا إعلانات</string>
 </resources>

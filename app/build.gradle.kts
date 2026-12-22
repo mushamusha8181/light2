@@ -35,6 +35,8 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     // Google AdMob (Google Mobile Ads SDK). Test IDs are used; see AdConfig.kt.
     implementation("com.google.android.gms:play-services-ads:24.9.0")
+    // Google Play Billing: one-time (non-consumable) purchase that removes ads.
+    implementation("com.android.billingclient:billing:7.0.0")
 }
 
 // Workaround: checkDebugAarMetadata fails in this VM with a Gradle NPE when

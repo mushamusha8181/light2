@@ -7,6 +7,8 @@
     <string name="intensity">Интенсивность</string>
     <string name="level">Уровень %1$d</string>
     <string name="no_flash">У этого устройства нет вспышки</string>
-    <string name="strength_unsupported">Уровни интенсивности не поддерживаются на этом устройстве</string>
     <string name="torch_unavailable">Вспышка сейчас недоступна</string>
+    <string name="remove_ads">Отключить рекламу (разовый платёж)</string>
+    <string name="remove_ads_with_price">Отключить рекламу (%1$s, разовый платёж)</string>
+    <string name="remove_ads_purchased">Куплено: реклама отключена</string>
 </resources>

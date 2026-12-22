@@ -7,6 +7,8 @@
     <string name="intensity">Stärke</string>
     <string name="level">Stufe %1$d</string>
     <string name="no_flash">Dieses Gerät hat keinen Blitz</string>
-    <string name="strength_unsupported">Stärkestufen werden auf diesem Gerät nicht unterstützt</string>
     <string name="torch_unavailable">Blitz ist gerade nicht verfügbar</string>
+    <string name="remove_ads">Werbung entfernen (Einmalkauf)</string>
+    <string name="remove_ads_with_price">Werbung entfernen (%1$s, Einmalkauf)</string>
+    <string name="remove_ads_purchased">Gekauft – keine Werbung</string>
 </resources>

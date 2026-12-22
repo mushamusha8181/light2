@@ -7,6 +7,8 @@
     <string name="intensity">Sterkte</string>
     <string name="level">Niveau %1$d</string>
     <string name="no_flash">Dit apparaat heeft geen flitser</string>
-    <string name="strength_unsupported">Sterkteniveaus worden op dit apparaat niet ondersteund</string>
     <string name="torch_unavailable">Flitser is nu niet beschikbaar</string>
+    <string name="remove_ads">Advertenties verwijderen (eenmalige aankoop)</string>
+    <string name="remove_ads_with_price">Advertenties verwijderen (%1$s, eenmalig)</string>
+    <string name="remove_ads_purchased">Gekocht: geen advertenties</string>
 </resources>

@@ -7,6 +7,8 @@
     <string name="intensity">Cường độ</string>
     <string name="level">Mức %1$d</string>
     <string name="no_flash">Thiết bị này không có đèn flash</string>
-    <string name="strength_unsupported">Thiết bị này không hỗ trợ mức cường độ</string>
     <string name="torch_unavailable">Đèn flash hiện không khả dụng</string>
+    <string name="remove_ads">Xóa quảng cáo (mua một lần)</string>
+    <string name="remove_ads_with_price">Xóa quảng cáo (%1$s, mua một lần)</string>
+    <string name="remove_ads_purchased">Đã mua: không còn quảng cáo</string>
 </resources>
